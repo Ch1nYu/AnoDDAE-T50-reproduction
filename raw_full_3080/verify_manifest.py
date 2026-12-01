@@ -11,7 +11,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OWN = {"MANIFEST.csv", "SUMMARY.md", "HANDOFF.md", "summarize.py", "verify_manifest.py"}
+OWN = {"MANIFEST.csv", "SUMMARY.md", "HANDOFF.md", "summarize.py", "verify_manifest.py",
+       "paired_stage4.py", "paired_stage4_datasets.csv", "paired_stage4_mean57.csv", "paired_stage4_stats.csv"}
 
 
 def sha256(path):

@@ -26,6 +26,7 @@ results/impr_oracletrim0.1_T50_gpu2_clean0.1.jsonl,lab:C:\active\tmp\anoddae-ful
 results/impr_oracletrim0.1_T50_gpu2_clean0.2.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_oracletrim0.1_T50_gpu2_clean0.2.jsonl,160955,54952ac4748a2b6796328941d4a79778aea79b252d41d82729eb61191ef01382
 results/impr_oracletrim0.1_T50_gpu2_clean0.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_oracletrim0.1_T50_gpu2_clean0.jsonl,157639,7a5bcb331bfd702c73ca3d49a564f8ceb04862802179dfcbc606e6205c15eedf
 results/impr_randtrim0.1_T50_gpu2.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_randtrim0.1_T50_gpu2.jsonl,684633,30199e58e914269584d840d16ae8158a0593510d27e182467e524cb92166d5a9
+results/impr_trim0.1_T50_gpu2.jsonl,lab:C:ctive	mpnoddae-full-2026-11-30\results\impr_trim0.1_T50_gpu2.jsonl,681280,34054ce038b3da0ba27e05c92ae268ec499d72fd55dbd073928a4aeb0c1e1a29
 results/impr_trim0.1_T50_gpu2_clean0.05.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_trim0.1_T50_gpu2_clean0.05.jsonl,160439,d350a2a9ee9eb5f407955d365261aef5a78952f821dbb340113af482fe3a0aac
 results/impr_trim0.1_T50_gpu2_clean0.1.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_trim0.1_T50_gpu2_clean0.1.jsonl,160351,15e379931595116ac85c624d0f4ea612d330720cff109433b33a9a41fed3f48b
 results/impr_trim0.1_T50_gpu2_clean0.2.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\impr_trim0.1_T50_gpu2_clean0.2.jsonl,160260,4e0778acbaea4600fc810bb541055e3629d50a48cc8ace890926ed28c94ed351
@@ -16417,6 +16418,7 @@ results/sweepT_1000_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\re
 results/sweepT_100_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_100_gpu2_lite.jsonl,314633,b636e9ebb1cf8c6c1b1107e5d3a7e46f63f0fe64c81ec58bbb0f51d1fb45e9ed
 results/sweepT_20_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_20_gpu2_lite.jsonl,314630,8012a3b1a984466ffbf9bc23ed26d9a6c1bfe10013ebe80efd5c4e670b340046
 results/sweepT_300_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_300_gpu2_lite.jsonl,314533,7a1457edffa2dc8e205281c47260dc4c415bd56390aaf1241814c7b2e1b69f36
+results/sweepT_50_gpu2.jsonl,lab:C:ctive	mpnoddae-full-2026-11-30\results\sweepT_50_gpu2.jsonl,676729,f49e4d1e20c1c6bc32b0a3c717c5d16ec2905acd65336ac41b7e0d4388a6624b
 results/sweepT_50_gpu2_clean0.05.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_50_gpu2_clean0.05.jsonl,159422,28956160b6e89d737886d7ca5fee6b94541b04bb06ff4197bfb42bcf13b07b13
 results/sweepT_50_gpu2_clean0.1.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_50_gpu2_clean0.1.jsonl,159298,d9c30083f127b967737920eee29984d1aa88ffb97fa7618add393d8a63f14834
 results/sweepT_50_gpu2_clean0.2.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\sweepT_50_gpu2_clean0.2.jsonl,159234,2ffd6a86deb6bbb3a69ba2d29c2b726a22a6873594d21fe6ac781c2568f683dc
@@ -21478,5 +21480,7 @@ results/trimq0.3_T50_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\r
 results/trimq_oracle_T50_gpu2_lite.jsonl,lab:C:\active\tmp\anoddae-full-2026-11-30\results\trimq_oracle_T50_gpu2_lite.jsonl,161647,8712216e874cc9a1ee9b68395360a261fa70050e51d1623517acb16b1a78fe01
 run_full_3080.cmd,lab:C:\active\tmp\anoddae-full-2026-11-30\run_full_3080.cmd,4335,648c273d7406da5696f7a65b78912c3b7c42da33c1ea6f6cdbddc84c2d40e601
 run_full_3080.log,lab:C:\active\tmp\anoddae-full-2026-11-30\run_full_3080.log,1458066,7270d81e1b673e585f3be17d4bdfd4d036d1a30d0c4e5a84c5cc8b9bd1e0ae0d
+run_pair_stage4.cmd,lab:C:ctive	mpnoddae-full-2026-11-30\run_pair_stage4.cmd,1064,a67314e91c6be3e7051bc7144fce1b8b836f859367b4ed1811e3cfd6de628366
+run_pair_stage4.log,lab:C:ctive	mpnoddae-full-2026-11-30\run_pair_stage4.log,196019,3ba4e70eb11809d5cd3223b2aa00bcf6db028686b6dd3904bc794002ba82db85
 run_patch_4_5.cmd,lab:C:\active\tmp\anoddae-full-2026-11-30\run_patch_4_5.cmd,2249,edba4728c02db2c46db85495c67020739be9c283a527209fa9658e25f9c21c13
 run_patch_4_5.log,lab:C:\active\tmp\anoddae-full-2026-11-30\run_patch_4_5.log,771811,c6ff8a343adb65e3036fe55b590e5403bf4459d630d484f22299f32d514800c8
