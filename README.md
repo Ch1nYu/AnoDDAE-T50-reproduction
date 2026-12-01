@@ -50,10 +50,10 @@
   - 半監督 Table 1（full，dte）：DDAE T=50 為 59.47 / 82.58（stage 1）；DDAE-C T=50 為 47.72 / 76.41；DAE dae_s0.1、dae_s0.5 為 58.89 / 81.53、59.28 / 81.61（stage 2）。
   - 無監督 Table 1（full，dte2）：DDAE-C T=1000 為 32.91 / 73.14；DAE dae_s0.1、dae_s0.5 為 23.63 / 68.44、19.56 / 63.91（stage 3）。
   - 排程與 T 掃描（lite，stage 5）、時間嵌入維度、cosine 排程修正與 DDAE-C 的消融（lite，stage 6）、剔除比例掃描（lite，stage 7）、訓練集污染比例（lite，stage 8）：各設定的數字見 SUMMARY.md。lite 只取每個影像、文字家族的第一個檔，資料上限 10,000，不能跟 full 直接比。
+  - 改良驗證同機配對（full，無監督 T=50，stage 4，同一台 3080）：未剔除 24.67、依分數剔除 trim0.1 33.12、隨機剔除 25.01、依標籤剔除 49.74（AP）；57 個資料集 Wilcoxon＋Holm：trim0.1 vs 未剔除 p=0.0018、隨機剔除 vs 未剔除 p=0.32、trim0.1 vs 隨機剔除 p=0.002。見 raw_full_3080/SUMMARY.md「Stage 4 paired comparison」與 paired_stage4.py。
 - 仍沒有做的部分：
   - 網路架構的消融。
-  - stage 4（full，無監督 T=50）只有隨機剔除 25.01 / 70.00 與依標籤剔除 49.74 / 83.11，沒有在同一台 3080、同一批執行中跑未剔除版與依分數剔除（impr_trim0.1_T50）的 full 結果，所以這兩個對照還不能跟它們做同機配對比較。目前能參照的是 raw_gpu/ 另一批 GPU 執行的 T=50 未剔除 24.67、依分數剔除 33.12（tables/t1000_mean57.csv）。
-  - raw_full_3080/ 只從 JSONL 內的指標彙總，沒有從 NPZ 重算 AP、ROC-AUC，也沒有做配對檢定。
+  - raw_full_3080/ 除 stage 4 配對檢定外，只從 JSONL 內的指標彙總，沒有從 NPZ 重算 AP、ROC-AUC。
 - repo 內只附 T=50 主實驗（raw/scores/）的逐樣本分數；其他實驗只有每次執行的指標紀錄（JSONL），只能從那一層重算。raw_full_3080/ 的 NPZ 只存在組內電腦，見「RTX 3080 全包實驗」。
 
 限制：
