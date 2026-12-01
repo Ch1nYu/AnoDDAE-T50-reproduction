@@ -10,6 +10,10 @@ __pycache__/
 results/*
 !results/dataset_sizes.json
 
+# Per-sample NPZ of the full 3080 run (~1.2 GB): kept on home/lab only, hashes in raw_full_3080/MANIFEST.csv
+raw_full_3080/results/scores/
+raw_full_3080/results/trimlog/
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -35,6 +35,7 @@
 | raw_trimlog/ | 剔除紀錄：每輪被剔除的訓練列 | Windows，CPU |
 | raw_more/ | 三個佐證實驗（依標籤剔除、污染比例、剔除比例） | Windows，CPU |
 | raw_gpu/ | T=1000 對照與 T=50 重跑 | Windows，GPU（RTX 3080） |
+| raw_full_3080/ | 8 個 stage 的全包實驗（Table 1 重現、剔除對照、T／排程掃描、消融、剔除比例、污染比例），見「RTX 3080 全包實驗」 | Windows，GPU（RTX 3080） |
 | verification/ | 6_cardio、seed 0 的試跑紀錄 | Linux，CPU |
 
 各資料夾的 README 記錄確切的套件版本、日期與指令。主實驗用 T=50，是因為 CPU 上跑完 57 組 × 6 seed 的 T=1000 太久；T=1000 改在 GPU 上補跑。
@@ -67,6 +68,34 @@
 - `anoddae_repro/runner.py` 新增實驗：`trimq*`（剔除比例掃描）、`abl_*` / `abl1k_*`（消融）
 
 完整規模無監督（57 個資料集，3 次重複）：T=1000 加剔除 10%、逐步正規化分數，AP 33.85 ± 0.84、ROC 74.89 ± 0.68，論文為 32.77 ± 0.69、74.08 ± 0.51。
+
+## RTX 3080 全包實驗（raw_full_3080/）
+
+2026-11-30 在實驗室的 RTX 3080 上，用 repo commit 7b12a90 一次跑完 8 個 stage（tag `_gpu2`），結果收在 raw_full_3080/。只跟同資料夾的結果比較，不跟其他 raw*/ 混用。
+
+| Stage | 內容 | 規模 |
+|---|---|---|
+| 1 | 半監督 Table 1：DDAE T=50 | full，5 seeds，dte |
+| 2 | 半監督 Table 1：DDAE-C T=50、DAE（dae_s0.1、dae_s0.5） | full，3 seeds，dte |
+| 3 | 無監督 Table 1：DDAE-C T=1000、DAE（dae_s0.1、dae_s0.5） | full，3 seeds，dte2 |
+| 4 | 無監督 T=50 隨機剔除、依標籤剔除 10% | full，6 seeds，dte2 |
+| 5 | T 掃描與排程比較（半監督、無監督） | lite，3 seeds |
+| 6 | T=50 與 T=1000 消融 | lite，3 seeds |
+| 7 | 剔除比例掃描 | lite，3 seeds |
+| 8 | 訓練集污染比例 clean0／0.05／0.1／0.2 | lite，3 seeds |
+
+full 是 57 組（121 個檔）、資料上限 50,000；lite 是每個影像、文字家族只取第一個檔（57 個檔）、上限 10,000，兩者數字不能直接比。stage 4、5 首輪因網路中斷失敗，由 run_patch_4_5.cmd 離線重跑；執行經過見 raw_full_3080/HANDOFF.md 與兩份 .log。
+
+每個 stage 的 57 組平均（AP、ROC-AUC、per-file 平均、錯誤與重複筆數）在 raw_full_3080/SUMMARY.md。重算方式（只用標準函式庫，只讀 JSONL）：
+
+~~~bash
+cd raw_full_3080
+python summarize.py
+~~~
+
+會覆寫 SUMMARY.md，內容應與 commit 版相同。
+
+逐樣本分數（results/scores/，16,377 個 NPZ）與剔除紀錄（results/trimlog/，5,043 個 NPZ）共約 1.2 GB，沒有放進 repo，只存在組內的兩台電腦。MANIFEST.csv 記錄全部 21,481 個檔（含 NPZ）的大小與 sha256；把 NPZ 放回原位後，在 raw_full_3080/ 執行 `python verify_manifest.py` 可逐檔驗證。只有 git clone 時，NPZ 會列為 MISSING。
 
 ## 授權
 
