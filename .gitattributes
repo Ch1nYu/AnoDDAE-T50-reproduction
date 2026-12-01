@@ -2,3 +2,6 @@
 *.npz binary
 *.pdf binary
 *.pptx binary
+
+# Keep the full 3080 run byte-identical to the lab copy so MANIFEST.csv sha256 checks pass after clone
+raw_full_3080/** -text
