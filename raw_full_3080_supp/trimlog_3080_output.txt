@@ -1,0 +1,8 @@
+﻿n_groups=57 (full 3080 dte2, 6 seeds, 726 jobs each)
+mean57 anomaly share %: training 10.97  scored-dropped 25.75  random-dropped 10.92
+scored drop > base in 49/57 groups, < base in 8; median lift 2.53x, mean lift 3.70x
+Wilcoxon scored vs random dropped share: p=5.14e-08
+Wilcoxon scored dropped vs training share: p=4.11e-08
+last-round recall of training anomalies: scored 0.377 (ceiling 0.832), random 0.097
+Spearman (scored - random dropped share) vs (scored - random AP): rho=0.486 p=0.000125
+groups where scored drop < training share: 26_optdigits, 33_skin, 35_SpamBase, 39_vertebral, 46_WPBC, 47_yeast, 9_census, imdb

@@ -1,0 +1,22 @@
+5 seeds: AP mean57 32.93  ROC mean57 73.87  (paper DDAE unsup 32.77 / 74.08; diff AP +0.16, ROC -0.21)
+  per-seed AP mean57: 32.75, 33.57, 32.86, 33.13, 32.34  (sd 0.46)
+seeds 0-2: AP mean57 33.06  ROC mean57 73.95  (paper DDAE unsup 32.77 / 74.08; diff AP +0.29, ROC -0.13)
+  per-seed AP mean57: 32.75, 33.57, 32.86  (sd 0.45)
+  score variant paper    : AP 32.83 ROC 73.24
+  score variant stepnorm : AP 32.74 ROC 74.66
+  score variant featnorm : AP 32.67 ROC 74.62
+  score variant centroid : AP 32.70 ROC 71.91
+official_cen_rho (Spearman official score vs centroid score, per job, n=605): median 0.972 mean 0.955 min 0.723; share >=0.9: 0.90
+  official_cen_rho mean57: 0.953
+per_step: 100 logged steps t=1..999 (evenly spaced, rounded linspace)
+  t=   1: single-step AP 27.67 ROC 71.67 | cumulative(1..t) AP 27.67
+  t=  11: single-step AP 27.49 ROC 71.91 | cumulative(1..t) AP 27.65
+  t=  21: single-step AP 27.31 ROC 71.97 | cumulative(1..t) AP 27.66
+  t=  41: single-step AP 26.38 ROC 71.02 | cumulative(1..t) AP 27.58
+  t=  92: single-step AP 24.61 ROC 68.57 | cumulative(1..t) AP 27.18
+  t= 193: single-step AP 21.97 ROC 66.14 | cumulative(1..t) AP 26.45
+  t= 293: single-step AP 21.23 ROC 65.87 | cumulative(1..t) AP 26.06
+  t= 495: single-step AP 26.41 ROC 70.37 | cumulative(1..t) AP 28.98
+  t= 747: single-step AP 31.74 ROC 71.55 | cumulative(1..t) AP 32.88
+  t= 999: single-step AP 31.11 ROC 71.06 | cumulative(1..t) AP 32.83
+  best single step t=797 AP 31.96; last cumulative AP 32.83

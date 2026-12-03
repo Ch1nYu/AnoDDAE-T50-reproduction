@@ -36,6 +36,7 @@
 | raw_more/ | 三個佐證實驗（依標籤剔除、污染比例、剔除比例） | Windows，CPU |
 | raw_gpu/ | T=1000 對照與 T=50 重跑 | Windows，GPU（RTX 3080） |
 | raw_full_3080/ | 8 個 stage 的全包實驗（Table 1 重現、剔除對照、T／排程掃描、消融、剔除比例、污染比例），見「RTX 3080 全包實驗」 | Windows，GPU（RTX 3080） |
+| raw_full_3080_supp/ | 2026-12-02 同台 3080 補實驗（無監督 DDAE T=1000、DDAE-C 尺度診斷與 `÷√512` 縮放、T=50 剔除比例統計、Stage 8 Holm 檢定、T=1000 同機配對對照） | Windows，GPU（RTX 3080） |
 | verification/ | 6_cardio、seed 0 的試跑紀錄 | Linux，CPU |
 
 各資料夾的 README 記錄確切的套件版本、日期與指令。主實驗用 T=50，是因為 CPU 上跑完 57 組 × 6 seed 的 T=1000 太久；T=1000 改在 GPU 上補跑。
@@ -48,9 +49,11 @@
 
 - 本 repo 最早的主實驗（raw/ 到 raw_gpu/）只做無監督 DDAE（linear 排程）與剔除改法。論文的其他部分後來在 raw_full/（見 FULL_REPRO.md）與 raw_full_3080/ 補上；以下數字取自 [raw_full_3080/SUMMARY.md](raw_full_3080/SUMMARY.md)（AP / ROC-AUC，57 組平均）：
   - 半監督 Table 1（full，dte）：DDAE T=50 為 59.47 / 82.58（stage 1）；DDAE-C T=50 為 47.72 / 76.41；DAE dae_s0.1、dae_s0.5 為 58.89 / 81.53、59.28 / 81.61（stage 2）。
-  - 無監督 Table 1（full，dte2）：DDAE-C T=1000 為 32.91 / 73.14；DAE dae_s0.1、dae_s0.5 為 23.63 / 68.44、19.56 / 63.91（stage 3）。
-  - 排程與 T 掃描（lite，stage 5）、時間嵌入維度、cosine 排程修正與 DDAE-C 的消融（lite，stage 6）、剔除比例掃描（lite，stage 7）、訓練集污染比例（lite，stage 8）：各設定的數字見 SUMMARY.md。lite 只取每個影像、文字家族的第一個檔，資料上限 10,000，不能跟 full 直接比。
-  - 改良驗證同機配對（full，無監督 T=50，stage 4，同一台 3080）：未剔除 24.67、依分數剔除 trim0.1 33.12、隨機剔除 25.01、依標籤剔除 49.74（AP）；57 個資料集 Wilcoxon＋Holm：trim0.1 vs 未剔除 p=0.0018、隨機剔除 vs 未剔除 p=0.32、trim0.1 vs 隨機剔除 p=0.002。見 raw_full_3080/SUMMARY.md「Stage 4 paired comparison」與 paired_stage4.py。
+  - 無監督 Table 1（full，dte2）：DDAE T=1000 為 32.93 / 73.87（5 seeds，見 `raw_full_3080_supp/ddae_unsup_T1000_summary.txt`）；DDAE-C T=1000 為 32.91 / 73.14；DAE dae_s0.1、dae_s0.5 為 23.63 / 68.44、19.56 / 63.91（stage 3）。
+  - DDAE-C 尺度失衡診斷（lite，半監督 T=50，3 seeds，見 `raw_full_3080_supp/`）：未縮放 α=0／0.001／0.5 的 AP 為 59.91／58.56／47.49（α=0 時對比損失約為重建損失的 3,900 倍，α=0.5 編碼標準差縮至約 1/30）；配對距離除以 √512 後 α=0.5 回升至 56.27。
+  - 排程與 T 掃描（lite，stage 5）、時間嵌入維度、cosine 排程修正與 DDAE-C 的消融（lite，stage 6）、剔除比例掃描（lite，stage 7）、訓練集污染比例（lite，stage 8，Holm 檢定見 `raw_full_3080_supp/stage8_tests.txt`：0% 無異常訓練集剔除 10% 由 53.67 降至 46.88，−6.79 AP、Holm p=4.0×10⁻⁵；5%／10%／20% 污染組分別 +3.80／+4.40／+4.58 AP，Holm p=0.326／0.124／0.052，均未達顯著）。lite 只取每個影像、文字家族的第一個檔，資料上限 10,000，不能跟 full 直接比。
+  - 改良驗證同機配對（full，無監督 T=50，stage 4，同一台 3080）：未剔除 24.67、依分數剔除 trim0.1 33.12、隨機剔除 25.01、依標籤剔除 49.74（AP）；57 個資料集 Wilcoxon＋Holm：trim0.1 vs 未剔除 p=0.0018、隨機剔除 vs 未剔除 p=0.32、trim0.1 vs 隨機剔除 p=0.002（見 `raw_full_3080/SUMMARY.md` 與 `paired_stage4.py`）。同批被剔除樣本異常比例為 25.75%（隨機 10.92%，49/57 組高於訓練集，p=5.1×10⁻⁸，見 `raw_full_3080_supp/trimlog_3080_output.txt`）。
+  - T=1000 同機配對對照（full，無監督 dte2，5 seeds，見 `raw_full_3080_supp/paired_t1000_trim_3080.txt` 與 `paired_t1000_3080.txt`）：依分數剔除 33.42 vs 未剔除 32.93（+0.49 AP，Holm p=0.117）、vs 隨機剔除 32.78（+0.64 AP，Holm p=0.117），均未達顯著；T=50 加剔除（33.12）vs T=1000 未剔除（32.93）亦無顯著差異（+0.19 AP，Holm p=1）。
 - 仍沒有做的部分：
   - 網路架構的消融。
   - raw_full_3080/ 除 stage 4 配對檢定外，只從 JSONL 內的指標彙總，沒有從 NPZ 重算 AP、ROC-AUC。
@@ -103,6 +106,8 @@ python summarize.py
 會覆寫 SUMMARY.md，內容應與 commit 版相同。
 
 逐樣本分數（results/scores/，16,377 個 NPZ）與剔除紀錄（results/trimlog/，5,043 個 NPZ）共約 1.2 GB，沒有放進 repo，只存在組內的兩台電腦。MANIFEST.csv 記錄全部 21,481 個檔（含 NPZ）的大小與 sha256；把 NPZ 放回原位後，在 raw_full_3080/ 執行 `python verify_manifest.py` 可逐檔驗證。只有 git clone 時，NPZ 會列為 MISSING。
+
+2026-12-02 在同一台 RTX 3080 上補跑的五組對照與統計檢定（無監督 DDAE T=1000、DDAE-C `÷√512` 尺度診斷、Stage 4 剔除異常比例統計、Stage 8 Holm 檢定、T=1000 同機配對對照）另存於 **[`raw_full_3080_supp/`](raw_full_3080_supp/README.md)**，以維持 `raw_full_3080/` 與 `MANIFEST.csv` 原檔不變。
 
 ## 授權
 

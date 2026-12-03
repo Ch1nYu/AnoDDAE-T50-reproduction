@@ -1,0 +1,9 @@
+T1000 DDAE vs T50 original               AP  32.93 vs 24.67  diff +8.26 (median +0.37)  W/L 32/25  p_raw=0.0248  p_holm=0.149
+T1000 DDAE vs T50 original               ROC 73.87 vs 69.93  diff +3.94 (median +0.48)  W/L 30/27  p_raw=0.292  p_holm=0.877
+T50 trim10 vs T1000 DDAE                 AP  33.12 vs 32.93  diff +0.19 (median +0.01)  W/L 29/28  p_raw=0.718  p_holm=1
+T50 trim10 vs T1000 DDAE                 ROC 73.39 vs 73.87  diff -0.49 (median +0.13)  W/L 29/28  p_raw=0.889  p_holm=1
+T1000 DDAE-C(a=0.5) vs T1000 DDAE        AP  32.91 vs 32.93  diff -0.02 (median -0.15)  W/L 21/36  p_raw=0.166  p_holm=0.662
+T1000 DDAE-C(a=0.5) vs T1000 DDAE        ROC 73.14 vs 73.87  diff -0.74 (median -0.37)  W/L 19/38  p_raw=0.00324  p_holm=0.0227
+T1000 official vs T1000 centroid score   AP  32.93 vs 32.70  diff +0.23 (median +0.36)  W/L 40/17  p_raw=0.0432  p_holm=0.216
+T1000 official vs T1000 centroid score   ROC 73.87 vs 71.91  diff +1.97 (median +0.84)  W/L 43/14  p_raw=8.46e-06  p_holm=6.77e-05
+Holm family: all 8 rows above (4 comparisons x 2 metrics). T1000 DDAE: 5 seeds; T50 runs: 6 seeds; DDAE-C T1000: 3 seeds.
